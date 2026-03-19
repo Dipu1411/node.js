@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Form & List</title>
+</head>
+
+<body>
+
+    <h2>Add User</h2>
+
+    <form action="/insertData" method="post" enctype="multipart/form-data">
+
+        <label>
+Username:
+<input type="text" name="username" placeholder="Enter username" required>
+</label>
+
+        <br><br>
+
+        <label>
+Password:
+<input type="password" name="password" placeholder="Enter password" required>
+</label>
+
+        <br><br>
+
+        <label>
+Image:
+<input type="file" name="image" required>
+</label>
+
+        <br><br>
+
+        <input type="submit" value="Add User">
+
+    </form>
+
+    <hr>
+
+    <h2>User List</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>Sr No</th>
+            <th>Username</th>
+            <th>Password</th>
+            <th>Image</th>
+            <th>Action</th>
+        </tr>
+
+        <% if(data.length>0){ %>
+
+            <% data.forEach((u,index)=>{ %>
+
+                <tr>
+
+                    <td>
+                        <%= index+1 %>
+                    </td>
+
+                    <td>
+                        <%= u.username %>
+                    </td>
+
+                    <td>
+                        <%= u.password %>
+                    </td>
+
+                    <td>
+                        <img src="/<%= u.image %>" width="100">
+                    </td>
+
+                    <td>
+
+                        <a href="/delete/<%= u._id %>">Delete</a> |
+
+                        <a href="/edit/<%= u._id %>">Edit</a>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+                    <% } %>
+
+    </table>
+
+</body>
+
+</html>
